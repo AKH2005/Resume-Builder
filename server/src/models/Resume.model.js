@@ -47,6 +47,50 @@ const atsBreakdownSchema = new mongoose.Schema({
   contactInfo: { type: Number, default: 0 },
 }, { _id: false });
 
+const recruiterScoresSchema = new mongoose.Schema({
+  readability: { type: Number, default: 0 },
+  technicalDepth: { type: Number, default: 0 },
+  leadership: { type: Number, default: 0 },
+  communication: { type: Number, default: 0 },
+  businessImpact: { type: Number, default: 0 },
+  interviewReadiness: { type: Number, default: 0 },
+  atsCompatibility: { type: Number, default: 0 },
+}, { _id: false });
+
+const recruiterReviewSchema = new mongoose.Schema({
+  firstImpression: { type: String, default: '' },
+  recruiterSummary: { type: String, default: '' },
+  hiringRecommendation: { type: String, enum: ['Strong Hire', 'Hire', 'Borderline', 'Reject', ''], default: '' },
+  strengths: [{ type: String }],
+  weaknesses: [{ type: String }],
+  missingSkills: [{ type: String }],
+  missingKeywords: [{ type: String }],
+  scores: { type: recruiterScoresSchema, default: () => ({}) },
+  improvements: [{ type: String }],
+}, { _id: false });
+
+const learningRoadmapItemSchema = new mongoose.Schema({
+  skill: { type: String, default: '' },
+  timeframe: { type: String, default: '' },
+  resources: [{ type: String }],
+  steps: [{ type: String }],
+}, { _id: false });
+
+const careerIntelligenceSchema = new mongoose.Schema({
+  analyzedAt: { type: Date, default: null },
+  aiConfidence: { type: Number, default: 0 },
+  overallAssessment: { type: String, default: '' },
+  readiness: {
+    interviewReadiness: { type: String, default: '' },
+    technicalStrength: { type: String, default: '' },
+    communicationStrength: { type: String, default: '' },
+    leadershipAssessment: { type: String, default: '' },
+    businessImpactAssessment: { type: String, default: '' },
+  },
+  missingSkills: [{ type: String }],
+  learningRoadmap: [learningRoadmapItemSchema],
+}, { _id: false });
+
 const resumeSchema = new mongoose.Schema(
   {
     userId: {
@@ -97,6 +141,14 @@ const resumeSchema = new mongoose.Schema(
       breakdown: { type: atsBreakdownSchema, default: () => ({}) },
       missingKeywords: [{ type: String }],
       suggestions: [{ type: String }],
+    },
+    recruiterReview: {
+      type: recruiterReviewSchema,
+      default: null,
+    },
+    careerIntelligence: {
+      type: careerIntelligenceSchema,
+      default: null,
     },
     isActive: {
       type: Boolean,

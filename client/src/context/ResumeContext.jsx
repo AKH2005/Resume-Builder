@@ -55,6 +55,14 @@ function ResumeProvider({ children }) {
     setResume((prev) => ({ ...prev, atsScore }));
   };
 
+  const updateRecruiterReview = (recruiterReview) => {
+    setResume((prev) => ({ ...prev, recruiterReview }));
+  };
+
+  const updateCareerIntelligence = (careerIntelligence) => {
+    setResume((prev) => ({ ...prev, careerIntelligence }));
+  };
+
   const updateField = (field, value) => {
     setResume((prev) => ({ ...prev, [field]: value }));
     setHasChanges(true);
@@ -90,7 +98,7 @@ function ResumeProvider({ children }) {
     isSaving, setIsSaving,
     lastSaved, setLastSaved,
     hasChanges, setHasChanges,
-    updateSection, updateTemplate, updateAtsScore, updateField,
+    updateSection, updateTemplate, updateAtsScore, updateRecruiterReview, updateCareerIntelligence, updateField,
     getCompletionPercentage,
   };
 

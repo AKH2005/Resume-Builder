@@ -131,38 +131,53 @@ You MUST respond with valid JSON in this exact format:
 }`;
 
 
-export const reviewerPrompt = (data) => `You are a senior career counselor reviewing a resume for a ${data.targetRole || 'General'} position.
+export const reviewerPrompt = (data) => `You are a senior technical recruiter reviewing a resume for a ${data.targetRole || 'General'} position.
 
 RESUME DATA:
 ${JSON.stringify(data.sections || {}, null, 2)}
 
 ${data.jobDescription ? `TARGET JOB DESCRIPTION:\n${data.jobDescription}` : 'No specific job description provided.'}
 
-Provide a comprehensive review covering:
-1. Overall impression and rating
-2. Section-by-section feedback
-3. Common mistakes found
-4. Strengths to highlight
-5. Top 3 priority improvements
+Perform a detailed review of the candidate's resume from the perspective of an elite recruiter. Evaluate their background, skills, and experience against the target role and job description (if provided). 
 
-You MUST respond with valid JSON:
+You MUST respond with valid JSON in this exact structure:
 {
-  "overallRating": "strong",
-  "overallFeedback": "2-3 sentence overall impression",
-  "sectionFeedback": {
-    "personalInfo": { "rating": "strong", "feedback": "specific feedback" },
-    "summary": { "rating": "good", "feedback": "" },
-    "experience": { "rating": "needs-work", "feedback": "" },
-    "education": { "rating": "good", "feedback": "" },
-    "skills": { "rating": "strong", "feedback": "" },
-    "projects": { "rating": "good", "feedback": "" }
+  "firstImpression": "Your immediate 1-2 sentence impression of the candidate's profile based on visual structure, title, and initial impact.",
+  "recruiterSummary": "A concise executive summary of the candidate's value proposition, key achievements, and suitability (3-4 sentences).",
+  "hiringRecommendation": "Strong Hire", // Options: "Strong Hire", "Hire", "Borderline", "Reject"
+  "strengths": [
+    "Identify a specific key strength in the experience, formatting, or projects",
+    "Identify another key strength"
+  ],
+  "weaknesses": [
+    "Identify a specific weakness or gap in history/details",
+    "Identify another weakness"
+  ],
+  "missingSkills": [
+    "Specific technical or soft skills that should be added but are missing"
+  ],
+  "missingKeywords": [
+    "Specific keywords or phrases from the job description that are missing from the resume text"
+  ],
+  "scores": {
+    "readability": 85, // Score out of 100 on spacing, layout clarity, and visual parsing
+    "technicalDepth": 78, // Score out of 100 on complexity of technologies used and quality of project details
+    "leadership": 70, // Score out of 100 based on mentoring, leading, ownership, and initiative
+    "communication": 82, // Score out of 100 based on clarity of descriptions and active voice usage
+    "businessImpact": 75, // Score out of 100 based on how well achievements are quantified (%, $, savings)
+    "interviewReadiness": 80, // Score out of 100 reflecting how well the resume prepares them for interview discussion
+    "atsCompatibility": 85 // Score out of 100 on structure, clean formatting, and keyword densities
   },
-  "mistakes": ["Common mistake 1", "Common mistake 2"],
-  "strengths": ["Strength 1", "Strength 2"],
-  "priorityFixes": ["Fix 1 (highest impact)", "Fix 2", "Fix 3"]
+  "improvements": [
+    "Improvement 1: A highly specific, actionable recommendation to fix a weakness or add a skill",
+    "Improvement 2",
+    "Improvement 3",
+    "Improvement 4",
+    "Improvement 5"
+  ]
 }
 
-Valid ratings are: "strong", "good", "needs-work", "weak"`;
+Ensure the output is 100% valid JSON and does not contain any other text. Return exactly 5 actionable improvements.`;
 
 
 export const matchJobPrompt = (data) => `You are an ATS expert analyzing how well a resume matches a specific job description.
@@ -218,3 +233,46 @@ You MUST respond with valid JSON:
     }
   ]
 }`;
+
+
+export const careerIntelligencePrompt = (data) => `You are an expert career strategist and technical career coach. Analyze the candidate's resume and target job description (if provided) to compile a career intelligence report.
+
+RESUME DATA:
+${JSON.stringify(data.sections || {}, null, 2)}
+
+${data.jobDescription ? `TARGET JOB DESCRIPTION:\n${data.jobDescription}` : 'No specific job description provided.'}
+
+Evaluate their readiness, capabilities, key missing technical or soft skills, and provide a master timeline roadmap to acquire those skills and prepare for their target roles.
+
+You MUST respond with valid JSON in this exact structure:
+{
+  "aiConfidence": 90, // Estimate from 0 to 100 representing how confident you are in this analysis based on completeness of resume details.
+  "overallAssessment": "A detailed 3-4 sentence strategic overview of their career status, strengths, and trajectory.",
+  "readiness": {
+    "interviewReadiness": "Evaluate how prepared they are for technical and behavioral interviews. What topics will they likely struggle with? What are their selling points?",
+    "technicalStrength": "Analyze the technical depth shown in projects and experience. Are they a tool user or system builder?",
+    "communicationStrength": "Assess the clarity, vocabulary, active voice, and professional narrative of the resume.",
+    "leadershipAssessment": "Evaluate signs of ownership, mentorship, initiative, scaling teams, or leading projects.",
+    "businessImpactAssessment": "Grade how effectively they articulate business impact, cost savings, latency reductions, or revenue metrics."
+  },
+  "missingSkills": [
+    "Skill 1 (e.g. Kubernetes, System Design, etc.)",
+    "Skill 2"
+  ],
+  "learningRoadmap": [
+    {
+      "skill": "Name of skill to master",
+      "timeframe": "Short-term (1-3 months)", // or Medium-term (3-6 months), Long-term (6+ months)
+      "resources": [
+        "Specific book, course, or hands-on project resource",
+        "Another resource"
+      ],
+      "steps": [
+        "First specific action step",
+        "Second specific action step"
+      ]
+    }
+  ]
+}
+
+Ensure the output is 100% valid JSON and does not contain any other text.`;

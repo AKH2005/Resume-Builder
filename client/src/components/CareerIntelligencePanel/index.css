@@ -1,0 +1,228 @@
+/* ============================================
+   CAREER INTELLIGENCE DASHBOARD STYLES
+   ============================================ */
+
+.career-intelligence-container {
+  padding: 16px;
+}
+
+/* Distinction Note */
+.distinction-note {
+  background-color: #faf5ff;
+  border: 1px solid #d8b4fe;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 8px;
+}
+
+.note-title {
+  color: #7c3aed;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.note-body {
+  font-size: 11px;
+  color: #6b7280;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+/* Summary Card */
+.summary-card {
+  border-left: 4px solid #7c3aed;
+}
+
+.confidence-badge {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1.5px solid;
+  font-size: 11px;
+}
+
+.confidence-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.assessment-text {
+  font-size: 13px;
+  color: #374151;
+  line-height: 1.6;
+  font-style: italic;
+  margin-top: 8px;
+}
+
+/* Capability Blocks */
+.readiness-block {
+  border-bottom: 1px solid #f3e8ff;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.readiness-block:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.readiness-label {
+  font-family: "Open Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #7c3aed;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.readiness-desc {
+  font-size: 12px;
+  color: #4b5563;
+  line-height: 1.5;
+  margin-top: 2px;
+}
+
+/* Icon circles */
+.icon-circle-sm {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.bg-blue-light { background-color: #e0f2fe; }
+.text-blue { color: #0284c7; }
+
+.bg-purple-light { background-color: #f3e8ff; }
+.text-purple { color: #7c3aed; }
+
+.bg-pink-light { background-color: #fce7f3; }
+.text-pink { color: #db2777; }
+
+.bg-amber-light { background-color: #fef3c7; }
+.text-amber { color: #d97706; }
+
+.bg-teal-light { background-color: #ccfbf1; }
+.text-teal { color: #0d9488; }
+
+/* Missing Skills */
+.missing-skill-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #c084fc;
+  background-color: #faf5ff;
+  border: 1.5px solid #e9d5ff;
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+
+/* Timeline Layout */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-left: 8px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 6px;
+  bottom: 0;
+  width: 2px;
+  background-color: #e9d5ff;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-node {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #7c3aed;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px #c084fc;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.timeline-content {
+  margin-left: 4px;
+}
+
+.timeline-skill {
+  font-family: "Playfair Display", serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e1b4b;
+}
+
+.timeline-timeframe {
+  font-size: 10px;
+  font-weight: 700;
+  color: #7c3aed;
+  background-color: #faf5ff;
+  border: 1px solid #e9d5ff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.timeline-subheading {
+  display: block;
+  font-family: "Open Sans", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.timeline-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.timeline-list li {
+  font-size: 12px;
+  color: #4b5563;
+  line-height: 1.4;
+  position: relative;
+  padding-left: 12px;
+}
+
+.timeline-list li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: #7c3aed;
+  font-weight: bold;
+}
+
+.roadmap-resource-tag {
+  display: inline-block;
+  font-size: 11px;
+  color: #6b7280;
+  background-color: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  padding: 2px 8px;
+  border-radius: 6px;
+}

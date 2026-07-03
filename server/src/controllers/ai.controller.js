@@ -161,6 +161,9 @@ export const review = async (req, res, next) => {
       jobDescription: resume.jobDescription,
     });
 
+    resume.recruiterReview = result;
+    await resume.save();
+
     return res.json({ success: true, data: result });
   } catch (error) {
     next(error);
@@ -214,6 +217,37 @@ export const skillGaps = async (req, res, next) => {
     });
 
     return res.json({ success: true, data: result });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const careerIntelligence = async (req, res, next) => {
+  try {
+    const { resumeId } = req.body;
+
+    if (!resumeId) {
+      return res.status(400).json({ success: false, message: 'resumeId is required.' });
+    }
+
+    const resume = await Resume.findOne({ _id: resumeId, userId: req.user._id });
+    if (!resume) {
+      return res.status(404).json({ success: false, message: 'Resume not found.' });
+    }
+
+    const result = await aiService.generateCareerIntelligence({
+      sections: resume.sections,
+      targetRole: resume.targetRole,
+      jobDescription: resume.jobDescription,
+    });
+
+    resume.careerIntelligence = {
+      ...result,
+      analyzedAt: new Date(),
+    };
+    await resume.save();
+
+    return res.json({ success: true, data: resume.careerIntelligence });
   } catch (error) {
     next(error);
   }

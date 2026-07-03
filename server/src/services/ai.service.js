@@ -116,3 +116,9 @@ export const parseResume = async (data) => {
   const result = await generateContent(prompt);
   return parseJsonResponse(result);
 };
+
+export const generateCareerIntelligence = async (data) => {
+  const prompt = prompts.careerIntelligencePrompt(data);
+  const result = await generateContent(prompt);
+  return parseJsonResponse(result);
+};

@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import {
   chat, generateBullets, generateSummary,
-  atsScore, review, matchJob, skillGaps, getChatHistory,
+  atsScore, review, matchJob, skillGaps, careerIntelligence, getChatHistory,
 } from '../controllers/ai.controller.js';
 import authenticate from '../middleware/auth.middleware.js';
 
@@ -16,6 +16,7 @@ router.post('/ats-score', atsScore);
 router.post('/review', review);
 router.post('/match-job', matchJob);
 router.post('/skill-gaps', skillGaps);
+router.post('/career-intelligence', careerIntelligence);
 router.get('/chat-history/:resumeId', getChatHistory);
 
 export default router;

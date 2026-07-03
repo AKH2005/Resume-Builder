@@ -40,6 +40,11 @@ const detectSkillGaps = async (resumeId, jobDescription) => {
   return response.data;
 };
 
+const getCareerIntelligence = async (resumeId) => {
+  const response = await API.post('/ai/career-intelligence', { resumeId });
+  return response.data;
+};
+
 const getChatHistory = async (resumeId) => {
   const response = await API.get(`/ai/chat-history/${resumeId}`);
   return response.data;
@@ -47,5 +52,5 @@ const getChatHistory = async (resumeId) => {
 
 export {
   chatWithAgent, generateBullets, generateSummary,
-  getAtsScore, reviewResume, matchJob, detectSkillGaps, getChatHistory,
+  getAtsScore, reviewResume, matchJob, detectSkillGaps, getCareerIntelligence, getChatHistory,
 };
